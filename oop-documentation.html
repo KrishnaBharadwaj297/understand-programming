@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOP Mastery — Python & TypeScript/JavaScript</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:          #0d0f14;
+    --surface:     #13161e;
+    --surface2:    #1a1e2a;
+    --border:      #252a38;
+
+    /* Pillar accent colours */
+    --enc:  #f97316;   /* Encapsulation — amber-orange */
+    --abs:  #a78bfa;   /* Abstraction  — violet */
+    --inh:  #34d399;   /* Inheritance  — emerald */
+    --pol:  #38bdf8;   /* Polymorphism — sky blue */
+
+    --py:   #fbbf24;   /* Python       — golden */
+    --ts:   #60a5fa;   /* TypeScript   — blue */
+
+    --text:      #e2e8f0;
+    --text-dim:  #7c8ba1;
+    --text-muted:#4a5568;
+    --white:     #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    padding: 80px 40px 60px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,.18) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(52,211,153,.08) 0%, transparent 60%),
+      var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,.012) 60px,
+      rgba(255,255,255,.012) 61px
+    );
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 14px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, #a5b4fc 60%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    max-width: 560px;
+    margin: 0 auto 40px;
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    font-weight: 300;
+  }
+  .pillars-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pillar-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    border: 1px solid;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .pillar-badge:hover { transform: translateY(-2px); }
+  .pillar-badge.enc { color: var(--enc); border-color: var(--enc); background: rgba(249,115,22,.08); }
+  .pillar-badge.abs { color: var(--abs); border-color: var(--abs); background: rgba(167,139,250,.08); }
+  .pillar-badge.inh { color: var(--inh); border-color: var(--inh); background: rgba(52,211,153,.08); }
+  .pillar-badge.pol { color: var(--pol); border-color: var(--pol); background: rgba(56,189,248,.08); }
+  .pillar-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  /* ── LAYOUT ───────────────────────────────────────── */
+  .content { max-width: 1020px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION ──────────────────────────────────────── */
+  .section {
+    margin-top: 72px;
+    scroll-margin-top: 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding-top: 6px;
+    min-width: 28px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .section-subtitle {
+    margin-top: 6px;
+    color: var(--text-dim);
+    font-size: .95rem;
+    font-weight: 300;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  /* pillar colour theming */
+  .t-enc .section-title { color: var(--enc); }
+  .t-abs .section-title { color: var(--abs); }
+  .t-inh .section-title { color: var(--inh); }
+  .t-pol .section-title { color: var(--pol); }
+  .t-gen .section-title { color: var(--text); }
+
+  .t-enc .section-icon { background: rgba(249,115,22,.12); }
+  .t-abs .section-icon { background: rgba(167,139,250,.12); }
+  .t-inh .section-icon { background: rgba(52,211,153,.12); }
+  .t-pol .section-icon { background: rgba(56,189,248,.12); }
+  .t-gen .section-icon { background: rgba(255,255,255,.06); }
+
+  /* ── CONCEPT CARD ─────────────────────────────────── */
+  .concept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .concept-card p { color: var(--text-dim); margin-top: 6px; }
+
+  /* ── CODE TABS ────────────────────────────────────── */
+  .code-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .code-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .tab-btn {
+    padding: 10px 20px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn .lang-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .tab-btn.py-tab .lang-dot { background: var(--py); }
+  .tab-btn.ts-tab .lang-dot { background: var(--ts); }
+  .tab-btn.active.py-tab { color: var(--py); border-bottom-color: var(--py); }
+  .tab-btn.active.ts-tab { color: var(--ts); border-bottom-color: var(--ts); }
+  .tab-btn:hover:not(.active) { color: var(--text-dim); }
+
+  .code-label {
+    padding: 8px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .code-label.py { color: var(--py); }
+  .code-label.ts { color: var(--ts); }
+
+  .code-pane { display: none; }
+  .code-pane.active { display: block; }
+
+  pre {
+    padding: 20px 24px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    background: transparent;
+  }
+  code { font-family: 'JetBrains Mono', monospace; }
+
+  /* Syntax highlighting palette */
+  .kw  { color: #c084fc; } /* keywords: class, def, return, etc */
+  .fn  { color: #60d9fa; } /* function names */
+  .cl  { color: #34d399; } /* class names */
+  .st  { color: #fb923c; } /* strings */
+  .cm  { color: #4b5875; font-style: italic; } /* comments */
+  .nu  { color: #f97316; } /* numbers */
+  .deco{ color: #fbbf24; } /* decorators */
+  .slf { color: #a78bfa; } /* self / this */
+  .op  { color: #6ee7b7; } /* operators */
+  .bi  { color: #38bdf8; } /* builtins / types */
+  .err { color: #f87171; } /* errors/red */
+  .ok  { color: #34d399; } /* green / good */
+
+  /* ── MENTAL MODEL ─────────────────────────────────── */
+  .mental-model {
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: .95rem;
+  }
+  .mental-model .mm-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .mental-model strong { display: block; font-family: 'Syne', sans-serif; font-size: 1rem; margin-bottom: 4px; }
+
+  .mm-enc { background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.25); }
+  .mm-abs { background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.25); }
+  .mm-inh { background: rgba(52,211,153,.1);  border: 1px solid rgba(52,211,153,.25); }
+  .mm-pol { background: rgba(56,189,248,.1);  border: 1px solid rgba(56,189,248,.25); }
+  .mm-gen { background: rgba(255,255,255,.04); border: 1px solid var(--border); }
+
+  /* ── REFERENCE TABLE ──────────────────────────────── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 20px 0;
+    font-size: .9rem;
+  }
+  .ref-table thead tr { background: var(--surface2); }
+  .ref-table th {
+    padding: 12px 18px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+  .ref-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    vertical-align: top;
+  }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table tr:hover td { background: rgba(255,255,255,.02); }
+  .ref-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--py);
+    white-space: nowrap;
+  }
+  .ref-table td:nth-child(2) { color: var(--text-dim); }
+
+  /* ── GRID ─────────────────────────────────────────── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  @media(max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .info-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: .04em;
+  }
+  .info-card p, .info-card li { color: var(--text-dim); font-size: .9rem; }
+  .info-card ul { padding-left: 18px; }
+  .info-card li { margin-bottom: 4px; }
+
+  /* ── CHEATSHEET SECTION ───────────────────────────── */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .cheat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: border-color .2s, transform .2s;
+  }
+  .cheat-card:hover { transform: translateY(-2px); }
+  .cheat-card.enc { border-left: 3px solid var(--enc); }
+  .cheat-card.abs { border-left: 3px solid var(--abs); }
+  .cheat-card.inh { border-left: 3px solid var(--inh); }
+  .cheat-card.pol { border-left: 3px solid var(--pol); }
+  .cheat-card.gen { border-left: 3px solid #64748b; }
+  .cheat-card .cc-pattern {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    background: var(--surface2);
+    padding: 3px 8px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .cheat-card h4 { font-family: 'Syne', sans-serif; font-size: .85rem; font-weight: 700; margin-bottom: 6px; }
+  .cheat-card p { font-size: .82rem; color: var(--text-dim); }
+
+  /* ── DIVIDER ──────────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* ── INLINE CODE ──────────────────────────────────── */
+  .ic {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--surface2);
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: var(--text);
+  }
+
+  /* ── SUMMARY PILLARS ──────────────────────────────── */
+  .pillar-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  @media(max-width: 580px) { .pillar-summary { grid-template-columns: 1fr; } }
+
+  .ps-card {
+    border-radius: 14px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ps-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: .07;
+    background: radial-gradient(ellipse at top-left, currentColor 0%, transparent 70%);
+  }
+  .ps-card.enc { border: 1px solid rgba(249,115,22,.4); background: rgba(249,115,22,.06); color: var(--enc); }
+  .ps-card.abs { border: 1px solid rgba(167,139,250,.4); background: rgba(167,139,250,.06); color: var(--abs); }
+  .ps-card.inh { border: 1px solid rgba(52,211,153,.4); background: rgba(52,211,153,.06); color: var(--inh); }
+  .ps-card.pol { border: 1px solid rgba(56,189,248,.4); background: rgba(56,189,248,.06); color: var(--pol); }
+  .ps-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .ps-card .ps-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    opacity: .85;
+    margin-bottom: 12px;
+    color: inherit;
+  }
+  .ps-card .ps-desc { color: var(--text-dim); font-size: .88rem; line-height: 1.55; }
+
+  /* ── TOC ──────────────────────────────────────────── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 40px 0 60px;
+  }
+  .toc h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li { counter-increment: toc; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    min-width: 26px;
+  }
+  .toc a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: .92rem;
+    transition: color .15s;
+  }
+  .toc a:hover { color: var(--text); }
+  .toc .toc-badge {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-left: auto;
+    opacity: .7;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-tag">Developer Reference · OOP</div>
+  <h1>Object-Oriented<br>Programming</h1>
+  <p>A complete reference for the four pillars — with Python and TypeScript/JavaScript side by side so you can read any codebase immediately.</p>
+  <div class="pillars-row">
+    <a href="#encapsulation" class="pillar-badge enc"><span class="dot"></span> Encapsulation</a>
+    <a href="#abstraction"   class="pillar-badge abs"><span class="dot"></span> Abstraction</a>
+    <a href="#inheritance"   class="pillar-badge inh"><span class="dot"></span> Inheritance</a>
+    <a href="#polymorphism"  class="pillar-badge pol"><span class="dot"></span> Polymorphism</a>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#basics">Classes &amp; Objects — The Foundation</a> <span class="toc-badge" style="background:rgba(255,255,255,.06);color:#7c8ba1">Foundation</span></li>
+      <li><a href="#encapsulation">Encapsulation — Protecting Data</a> <span class="toc-badge" style="background:rgba(249,115,22,.15);color:var(--enc)">Pillar 1</span></li>
+      <li><a href="#abstraction">Abstraction — Hiding Complexity</a> <span class="toc-badge" style="background:rgba(167,139,250,.15);color:var(--abs)">Pillar 2</span></li>
+      <li><a href="#inheritance">Inheritance — Reuse &amp; Extend</a> <span class="toc-badge" style="background:rgba(52,211,153,.15);color:var(--inh)">Pillar 3</span></li>
+      <li><a href="#polymorphism">Polymorphism — Many Forms</a> <span class="toc-badge" style="background:rgba(56,189,248,.15);color:var(--pol)">Pillar 4</span></li>
+      <li><a href="#extras">Class / Static Methods &amp; Variables</a></li>
+      <li><a href="#getset">Getters &amp; Setters</a></li>
+      <li><a href="#mixins">Mixins &amp; Multiple Inheritance</a></li>
+      <li><a href="#realworld">Real-World Example</a></li>
+      <li><a href="#cheatsheet">Pattern Cheatsheet</a></li>
+    </ol>
+  </div>
+
+  <!-- ════ 1. BASICS ════ -->
+  <div class="section t-gen" id="basics">
+    <div class="section-header">
+      <div class="section-icon">🏗️</div>
+      <div>
+        <div class="section-num">01</div>
+        <div class="section-title">Classes &amp; Objects</div>
+        <div class="section-subtitle">The blueprint and its instances</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <p>A <strong style="color:var(--text)">class</strong> is a blueprint — a template that describes what data (attributes) and behaviour (methods) something will have. An <strong style="color:var(--text)">object</strong> is a concrete instance built from that blueprint. You can create as many objects from one class as you like, and each holds its own data.</p>
+    </div>
+
+    <div class="mental-model mm-gen">
+      <div class="mm-icon">🍪</div>
+      <div><strong>Mental Model</strong> A class is the cookie cutter. Objects are the cookies — same shape, but each can have different icing.</div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-tabs">
+        <button class="tab-btn py-tab active" onclick="switchTab(this,'py','basics')"><span class="lang-dot"></span>Python</button>
+        <button class="tab-btn ts-tab" onclick="switchTab(this,'ts','basics')"><span class="lang-dot"></span>TypeScript</button>
+      </div>
+      <div class="code-pane active" data-lang="py" data-group="basics">
+<pre><span class="kw">class</span> <span class="cl">Dog</span>:
+    <span class="cm"># __init__ is the constructor — runs when you create an object</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name: <span class="bi">str</span>, breed: <span class="bi">str</span>):
+        <span class="slf">self</span>.name  <span class="op">=</span> name   <span class="cm"># instance attribute — unique to each object</span>
+        <span class="slf">self</span>.breed <span class="op">=</span> breed
+
+    <span class="kw">def</span> <span class="fn">bark</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">str</span>:
+        <span class="kw">return</span> <span class="st">f"</span>{<span class="slf">self</span>.name}<span class="st"> says Woof!"</span>
+
+<span class="cm"># Creating objects (instances)</span>
+dog1 <span class="op">=</span> <span class="cl">Dog</span>(<span class="st">"Bruno"</span>, <span class="st">"Labrador"</span>)
+dog2 <span class="op">=</span> <span class="cl">Dog</span>(<span class="st">"Max"</span>, <span class="st">"Poodle"</span>)
+
+<span class="fn">print</span>(dog1.bark())    <span class="cm"># Bruno says Woof!</span>
+<span class="fn">print</span>(dog2.name)      <span class="cm"># Max</span></pre>
+      </div>
+      <div class="code-pane" data-lang="ts" data-group="basics">
+<pre><span class="kw">class</span> <span class="cl">Dog</span> {
+    name: <span class="bi">string</span>;
+    breed: <span class="bi">string</span>;
+
+    <span class="cm">// constructor runs when you do: new Dog(...)</span>
+    <span class="fn">constructor</span>(name: <span class="bi">string</span>, breed: <span class="bi">string</span>) {
+        <span class="slf">this</span>.name  <span class="op">=</span> name;
+        <span class="slf">this</span>.breed <span class="op">=</span> breed;
+    }
+
+    <span class="fn">bark</span>(): <span class="bi">string</span> {
+        <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} says Woof!`</span>;
+    }
+}
+
+<span class="cm">// Creating objects (instances)</span>
+<span class="kw">const</span> dog1 <span class="op">=</span> <span class="kw">new</span> <span class="cl">Dog</span>(<span class="st">"Bruno"</span>, <span class="st">"Labrador"</span>);
+<span class="kw">const</span> dog2 <span class="op">=</span> <span class="kw">new</span> <span class="cl">Dog</span>(<span class="st">"Max"</span>, <span class="st">"Poodle"</span>);
+
+console.<span class="fn">log</span>(dog1.<span class="fn">bark</span>());   <span class="cm">// Bruno says Woof!</span>
+console.<span class="fn">log</span>(dog2.name);     <span class="cm">// Max</span></pre>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="info-card">
+        <h4 style="color:var(--py)">Python specifics</h4>
+        <ul>
+          <li><span class="ic">self</span> is always the first param of every instance method — it refers to the object itself</li>
+          <li><span class="ic">__init__</span> is the constructor (called after object creation)</li>
+          <li>Attributes are created by assigning to <span class="ic">self.x</span></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4 style="color:var(--ts)">TypeScript specifics</h4>
+        <ul>
+          <li><span class="ic">this</span> refers to the current instance inside methods</li>
+          <li><span class="ic">constructor</span> is the special init method</li>
+          <li>Use <span class="ic">new ClassName()</span> to create instances</li>
+          <li>Properties are typed at the class level</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 2. ENCAPSULATION ════ -->
+  <div class="section t-enc" id="encapsulation">
+    <div class="section-header">
+      <div class="section-icon">🔐</div>
+      <div>
+        <div class="section-num">02</div>
+        <div class="section-title">Encapsulation</div>
+        <div class="section-subtitle">Pillar 1 — Bundle data with its methods; control who can see what</div>
+      </div>
+    </div>
+
+    <div class="concept-card" style="border-left: 3px solid var(--enc)">
+      <p>Encapsulation is about <strong style="color:var(--enc)">hiding internal details</strong> and exposing only a clean interface. You control what outside code can read or modify. This means your internal logic can change freely without breaking anything that depends on it.</p>
+    </div>
+
+    <div class="mental-model mm-enc">
+      <div class="mm-icon">💊</div>
+      <div><strong>Mental Model</strong> Like a pill capsule — the medicine (data) is inside, the coating (interface) is what you interact with. You don't need to know the chemistry inside to take it correctly.</div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-tabs">
+        <button class="tab-btn py-tab active" onclick="switchTab(this,'py','enc')"><span class="lang-dot"></span>Python</button>
+        <button class="tab-btn ts-tab" onclick="switchTab(this,'ts','enc')"><span class="lang-dot"></span>TypeScript</button>
+      </div>
+      <div class="code-pane active" data-lang="py" data-group="enc">
+<pre><span class="kw">class</span> <span class="cl">BankAccount</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, owner: <span class="bi">str</span>, balance: <span class="bi">float</span>):
+        <span class="slf">self</span>.owner <span class="op">=</span> owner
+        <span class="slf">self</span>.__balance <span class="op">=</span> balance  <span class="cm"># __ prefix = private (name-mangled)</span>
+
+    <span class="deco">@property</span>                      <span class="cm"># Getter — read-only access to __balance</span>
+    <span class="kw">def</span> <span class="fn">balance</span>(<span class="slf">self</span>):
+        <span class="kw">return</span> <span class="slf">self</span>.__balance
+
+    <span class="kw">def</span> <span class="fn">deposit</span>(<span class="slf">self</span>, amount: <span class="bi">float</span>):
+        <span class="kw">if</span> amount <span class="op"><=</span> <span class="nu">0</span>:
+            <span class="kw">raise</span> <span class="cl">ValueError</span>(<span class="st">"Deposit must be positive"</span>)
+        <span class="slf">self</span>.__balance <span class="op">+=</span> amount
+
+    <span class="kw">def</span> <span class="fn">withdraw</span>(<span class="slf">self</span>, amount: <span class="bi">float</span>):
+        <span class="kw">if</span> amount <span class="op">></span> <span class="slf">self</span>.__balance:
+            <span class="kw">raise</span> <span class="cl">ValueError</span>(<span class="st">"Insufficient funds"</span>)
+        <span class="slf">self</span>.__balance <span class="op">-=</span> amount
+
+acc <span class="op">=</span> <span class="cl">BankAccount</span>(<span class="st">"Alice"</span>, <span class="nu">1000</span>)
+<span class="fn">print</span>(acc.balance)       <span class="cm"># 1000  ✅ via getter</span>
+<span class="cm"># acc.__balance          # AttributeError ❌ can't access directly</span>
+acc.<span class="fn">deposit</span>(<span class="nu">500</span>)
+acc.<span class="fn">withdraw</span>(<span class="nu">200</span>)
+<span class="fn">print</span>(acc.balance)       <span class="cm"># 1300  ✅</span></pre>
+      </div>
+      <div class="code-pane" data-lang="ts" data-group="enc">
+<pre><span class="kw">class</span> <span class="cl">BankAccount</span> {
+    <span class="kw">public</span>  owner: <span class="bi">string</span>;    <span class="cm">// public — accessible anywhere</span>
+    <span class="kw">private</span> balance: <span class="bi">number</span>;  <span class="cm">// private — only inside this class</span>
+
+    <span class="fn">constructor</span>(owner: <span class="bi">string</span>, balance: <span class="bi">number</span>) {
+        <span class="slf">this</span>.owner   <span class="op">=</span> owner;
+        <span class="slf">this</span>.balance <span class="op">=</span> balance;
+    }
+
+    <span class="kw">get</span> <span class="fn">currentBalance</span>(): <span class="bi">number</span> {  <span class="cm">// Getter</span>
+        <span class="kw">return</span> <span class="slf">this</span>.balance;
+    }
+
+    <span class="fn">deposit</span>(amount: <span class="bi">number</span>): <span class="bi">void</span> {
+        <span class="kw">if</span> (amount <span class="op"><=</span> <span class="nu">0</span>) <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="st">"Deposit must be positive"</span>);
+        <span class="slf">this</span>.balance <span class="op">+=</span> amount;
+    }
+
+    <span class="fn">withdraw</span>(amount: <span class="bi">number</span>): <span class="bi">void</span> {
+        <span class="kw">if</span> (amount <span class="op">></span> <span class="slf">this</span>.balance) <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="st">"Insufficient funds"</span>);
+        <span class="slf">this</span>.balance <span class="op">-=</span> amount;
+    }
+}
+
+<span class="kw">const</span> acc <span class="op">=</span> <span class="kw">new</span> <span class="cl">BankAccount</span>(<span class="st">"Alice"</span>, <span class="nu">1000</span>);
+console.<span class="fn">log</span>(acc.currentBalance);  <span class="cm">// 1000  ✅</span>
+<span class="cm">// acc.balance = 9999;             // ❌ TypeScript compile error</span>
+acc.<span class="fn">deposit</span>(<span class="nu">500</span>);
+acc.<span class="fn">withdraw</span>(<span class="nu">200</span>);
+console.<span class="fn">log</span>(acc.currentBalance);  <span class="cm">// 1300  ✅</span></pre>
+      </div>
+    </div>
+
+    <table class="ref-table">
+      <thead><tr><th>Access modifier</th><th>Python</th><th>TypeScript</th></tr></thead>
+      <tbody>
+        <tr><td>public</td><td>Default — <code>self.name</code></td><td><code>public name</code> or no keyword</td></tr>
+        <tr><td>protected (convention)</td><td><code>self._name</code> — single underscore, "please don't touch"</td><td><code>protected name</code> — accessible in subclasses only</td></tr>
+        <tr><td>private</td><td><code>self.__name</code> — double underscore, name-mangled</td><td><code>private name</code> — enforced at compile time</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 3. ABSTRACTION ════ -->
+  <div class="section t-abs" id="abstraction">
+    <div class="section-header">
+      <div class="section-icon">🎭</div>
+      <div>
+        <div class="section-num">03</div>
+        <div class="section-title">Abstraction</div>
+        <div class="section-subtitle">Pillar 2 — Expose what, hide how</div>
+      </div>
+    </div>
+
+    <div class="concept-card" style="border-left: 3px solid var(--abs)">
+      <p>Abstraction means <strong style="color:var(--abs)">defining a contract</strong> (what something does) without revealing the implementation (how it does it). Abstract classes and interfaces can't be instantiated — they force child classes to fill in the details.</p>
+    </div>
+
+    <div class="mental-model mm-abs">
+      <div class="mm-icon">📺</div>
+      <div><strong>Mental Model</strong> A TV remote is an abstraction. You press Volume Up and it works — you never need to understand the circuit board inside. The interface hides the complexity.</div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-tabs">
+        <button class="tab-btn py-tab active" onclick="switchTab(this,'py','abs')"><span class="lang-dot"></span>Python</button>
+        <button class="tab-btn ts-tab" onclick="switchTab(this,'ts','abs')"><span class="lang-dot"></span>TypeScript</button>
+      </div>
+      <div class="code-pane active" data-lang="py" data-group="abs">
+<pre><span class="kw">from</span> abc <span class="kw">import</span> <span class="cl">ABC</span>, abstractmethod
+
+<span class="kw">class</span> <span class="cl">Shape</span>(<span class="cl">ABC</span>):             <span class="cm"># ABC = Abstract Base Class</span>
+    <span class="deco">@abstractmethod</span>
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">float</span>:   <span class="cm"># Every Shape MUST implement area()</span>
+        <span class="kw">pass</span>
+
+    <span class="deco">@abstractmethod</span>
+    <span class="kw">def</span> <span class="fn">perimeter</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">float</span>:
+        <span class="kw">pass</span>
+
+    <span class="kw">def</span> <span class="fn">describe</span>(<span class="slf">self</span>):         <span class="cm"># Concrete method — shared, works for all</span>
+        <span class="kw">return</span> <span class="st">f"Area: {</span><span class="slf">self</span>.area()<span class="st">}, Perimeter: {</span><span class="slf">self</span>.perimeter()<span class="st">}"</span>
+
+<span class="kw">class</span> <span class="cl">Circle</span>(<span class="cl">Shape</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, radius: <span class="bi">float</span>):
+        <span class="slf">self</span>.radius <span class="op">=</span> radius
+
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">float</span>:
+        <span class="kw">return</span> <span class="nu">3.14159</span> <span class="op">*</span> <span class="slf">self</span>.radius <span class="op">**</span> <span class="nu">2</span>
+
+    <span class="kw">def</span> <span class="fn">perimeter</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">float</span>:
+        <span class="kw">return</span> <span class="nu">2</span> <span class="op">*</span> <span class="nu">3.14159</span> <span class="op">*</span> <span class="slf">self</span>.radius
+
+<span class="kw">class</span> <span class="cl">Rectangle</span>(<span class="cl">Shape</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, width: <span class="bi">float</span>, height: <span class="bi">float</span>):
+        <span class="slf">self</span>.width  <span class="op">=</span> width
+        <span class="slf">self</span>.height <span class="op">=</span> height
+
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">float</span>:
+        <span class="kw">return</span> <span class="slf">self</span>.width <span class="op">*</span> <span class="slf">self</span>.height
+
+    <span class="kw">def</span> <span class="fn">perimeter</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">float</span>:
+        <span class="kw">return</span> <span class="nu">2</span> <span class="op">*</span> (<span class="slf">self</span>.width <span class="op">+</span> <span class="slf">self</span>.height)
+
+<span class="cm"># Shape()     # ❌ TypeError — can't instantiate abstract class</span>
+c <span class="op">=</span> <span class="cl">Circle</span>(<span class="nu">5</span>)
+r <span class="op">=</span> <span class="cl">Rectangle</span>(<span class="nu">4</span>, <span class="nu">6</span>)
+<span class="fn">print</span>(c.<span class="fn">describe</span>())   <span class="cm"># Area: 78.53..., Perimeter: 31.41...</span>
+<span class="fn">print</span>(r.<span class="fn">describe</span>())   <span class="cm"># Area: 24, Perimeter: 20</span></pre>
+      </div>
+      <div class="code-pane" data-lang="ts" data-group="abs">
+<pre><span class="cm">// Abstract class — defines the contract, forces subclasses to implement</span>
+<span class="kw">abstract class</span> <span class="cl">Shape</span> {
+    <span class="kw">abstract</span> <span class="fn">area</span>(): <span class="bi">number</span>;         <span class="cm">// must be implemented</span>
+    <span class="kw">abstract</span> <span class="fn">perimeter</span>(): <span class="bi">number</span>;    <span class="cm">// must be implemented</span>
+
+    <span class="fn">describe</span>(): <span class="bi">string</span> {              <span class="cm">// concrete method — shared</span>
+        <span class="kw">return</span> <span class="st">`Area: ${</span><span class="slf">this</span>.<span class="fn">area</span>()<span class="st">}, Perimeter: ${</span><span class="slf">this</span>.<span class="fn">perimeter</span>()<span class="st">}`</span>;
+    }
+}
+
+<span class="kw">class</span> <span class="cl">Circle</span> <span class="kw">extends</span> <span class="cl">Shape</span> {
+    <span class="fn">constructor</span>(<span class="kw">private</span> radius: <span class="bi">number</span>) { <span class="kw">super</span>(); }
+    <span class="fn">area</span>(): <span class="bi">number</span>      { <span class="kw">return</span> Math.PI <span class="op">*</span> <span class="slf">this</span>.radius <span class="op">**</span> <span class="nu">2</span>; }
+    <span class="fn">perimeter</span>(): <span class="bi">number</span> { <span class="kw">return</span> <span class="nu">2</span> <span class="op">*</span> Math.PI <span class="op">*</span> <span class="slf">this</span>.radius; }
+}
+
+<span class="cm">// Interface = pure abstraction — only the contract, zero implementation</span>
+<span class="kw">interface</span> <span class="cl">Printable</span> {
+    <span class="fn">print</span>(): <span class="bi">void</span>;
+}
+
+<span class="cm">// A class can implement multiple interfaces</span>
+<span class="kw">class</span> <span class="cl">Document</span> <span class="kw">extends</span> <span class="cl">Shape</span> <span class="kw">implements</span> <span class="cl">Printable</span> {
+    <span class="fn">area</span>(): <span class="bi">number</span>      { <span class="kw">return</span> <span class="nu">0</span>; }
+    <span class="fn">perimeter</span>(): <span class="bi">number</span> { <span class="kw">return</span> <span class="nu">0</span>; }
+    <span class="fn">print</span>(): <span class="bi">void</span>       { console.<span class="fn">log</span>(<span class="st">"Printing..."</span>); }
+}
+
+<span class="cm">// new Shape(); // ❌ Cannot instantiate abstract class</span>
+<span class="kw">const</span> c <span class="op">=</span> <span class="kw">new</span> <span class="cl">Circle</span>(<span class="nu">5</span>);
+console.<span class="fn">log</span>(c.<span class="fn">describe</span>());  <span class="cm">// Area: 78.53..., Perimeter: 31.41...</span></pre>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="info-card">
+        <h4 style="color:var(--abs)">Abstract Class</h4>
+        <p>Can have both abstract (unimplemented) AND concrete (implemented) methods. A subclass must implement all abstract methods or it also becomes abstract.</p>
+      </div>
+      <div class="info-card">
+        <h4 style="color:var(--abs)">Interface (TypeScript)</h4>
+        <p>Pure contract — no implementation at all. A class can implement multiple interfaces simultaneously, enabling flexible composition.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 4. INHERITANCE ════ -->
+  <div class="section t-inh" id="inheritance">
+    <div class="section-header">
+      <div class="section-icon">🧬</div>
+      <div>
+        <div class="section-num">04</div>
+        <div class="section-title">Inheritance</div>
+        <div class="section-subtitle">Pillar 3 — Build on top of existing classes</div>
+      </div>
+    </div>
+
+    <div class="concept-card" style="border-left: 3px solid var(--inh)">
+      <p>Inheritance allows a <strong style="color:var(--inh)">child class</strong> to automatically receive all properties and methods from a <strong style="color:var(--inh)">parent class</strong>. The child can extend by adding new methods, or override by redefining existing ones.</p>
+    </div>
+
+    <div class="mental-model mm-inh">
+      <div class="mm-icon">🧬</div>
+      <div><strong>Mental Model</strong> You inherit your parents' traits, then add your own on top. You're built on their DNA but you're still your own person.</div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-tabs">
+        <button class="tab-btn py-tab active" onclick="switchTab(this,'py','inh')"><span class="lang-dot"></span>Python</button>
+        <button class="tab-btn ts-tab" onclick="switchTab(this,'ts','inh')"><span class="lang-dot"></span>TypeScript</button>
+      </div>
+      <div class="code-pane active" data-lang="py" data-group="inh">
+<pre><span class="kw">class</span> <span class="cl">Animal</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name: <span class="bi">str</span>, age: <span class="bi">int</span>):
+        <span class="slf">self</span>.name <span class="op">=</span> name
+        <span class="slf">self</span>.age  <span class="op">=</span> age
+
+    <span class="kw">def</span> <span class="fn">eat</span>(<span class="slf">self</span>):   <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} is eating"</span>
+    <span class="kw">def</span> <span class="fn">sleep</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} is sleeping"</span>
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">"..."</span>   <span class="cm"># will be overridden</span>
+
+<span class="kw">class</span> <span class="cl">Dog</span>(<span class="cl">Animal</span>):              <span class="cm"># Dog inherits from Animal</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name, age, breed: <span class="bi">str</span>):
+        <span class="kw">super</span>().<span class="fn">__init__</span>(name, age)  <span class="cm"># call parent's __init__</span>
+        <span class="slf">self</span>.breed <span class="op">=</span> breed
+
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>):             <span class="cm"># override parent method</span>
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} says Woof!"</span>
+
+    <span class="kw">def</span> <span class="fn">fetch</span>(<span class="slf">self</span>):             <span class="cm"># new method, unique to Dog</span>
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} fetches the ball!"</span>
+
+<span class="kw">class</span> <span class="cl">Cat</span>(<span class="cl">Animal</span>):
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} says Meow!"</span>
+
+dog <span class="op">=</span> <span class="cl">Dog</span>(<span class="st">"Bruno"</span>, <span class="nu">3</span>, <span class="st">"Labrador"</span>)
+cat <span class="op">=</span> <span class="cl">Cat</span>(<span class="st">"Whiskers"</span>, <span class="nu">5</span>)
+
+<span class="fn">print</span>(dog.<span class="fn">eat</span>())     <span class="cm"># Inherited from Animal ✅</span>
+<span class="fn">print</span>(dog.<span class="fn">speak</span>())   <span class="cm"># Overridden — Bruno says Woof! ✅</span>
+<span class="fn">print</span>(dog.<span class="fn">fetch</span>())   <span class="cm"># Dog-specific — Bruno fetches the ball! ✅</span>
+<span class="fn">print</span>(cat.<span class="fn">speak</span>())   <span class="cm"># Whiskers says Meow! ✅</span>
+
+<span class="cm"># Checking relationships</span>
+<span class="fn">print</span>(<span class="bi">isinstance</span>(dog, <span class="cl">Dog</span>))     <span class="cm"># True</span>
+<span class="fn">print</span>(<span class="bi">isinstance</span>(dog, <span class="cl">Animal</span>))  <span class="cm"># True  — dog IS an Animal</span>
+<span class="fn">print</span>(<span class="bi">isinstance</span>(cat, <span class="cl">Dog</span>))     <span class="cm"># False</span>
+
+<span class="cm"># Multi-level inheritance chain</span>
+<span class="kw">class</span> <span class="cl">GuideDog</span>(<span class="cl">Dog</span>):            <span class="cm"># GuideDog → Dog → Animal</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name, age, breed, owner):
+        <span class="kw">super</span>().<span class="fn">__init__</span>(name, age, breed)
+        <span class="slf">self</span>.owner <span class="op">=</span> owner
+    <span class="kw">def</span> <span class="fn">guide</span>(<span class="slf">self</span>):
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} is guiding {</span><span class="slf">self</span>.owner<span class="st">}"</span></pre>
+      </div>
+      <div class="code-pane" data-lang="ts" data-group="inh">
+<pre><span class="kw">class</span> <span class="cl">Animal</span> {
+    <span class="fn">constructor</span>(<span class="kw">public</span> name: <span class="bi">string</span>, <span class="kw">public</span> age: <span class="bi">number</span>) {}
+
+    <span class="fn">eat</span>():   <span class="bi">string</span> { <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} is eating`</span>; }
+    <span class="fn">sleep</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} is sleeping`</span>; }
+    <span class="fn">speak</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">"..."</span>; }
+}
+
+<span class="kw">class</span> <span class="cl">Dog</span> <span class="kw">extends</span> <span class="cl">Animal</span> {
+    <span class="fn">constructor</span>(name: <span class="bi">string</span>, age: <span class="bi">number</span>, <span class="kw">public</span> breed: <span class="bi">string</span>) {
+        <span class="kw">super</span>(name, age);  <span class="cm">// must call super() before using 'this'</span>
+    }
+    <span class="fn">speak</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} says Woof!`</span>; }
+    <span class="fn">fetch</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} fetches the ball!`</span>; }
+}
+
+<span class="kw">class</span> <span class="cl">Cat</span> <span class="kw">extends</span> <span class="cl">Animal</span> {
+    <span class="fn">speak</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} says Meow!`</span>; }
+}
+
+<span class="kw">const</span> dog <span class="op">=</span> <span class="kw">new</span> <span class="cl">Dog</span>(<span class="st">"Bruno"</span>, <span class="nu">3</span>, <span class="st">"Labrador"</span>);
+console.<span class="fn">log</span>(dog.<span class="fn">eat</span>());     <span class="cm">// Inherited ✅</span>
+console.<span class="fn">log</span>(dog.<span class="fn">speak</span>());   <span class="cm">// Overridden ✅</span>
+console.<span class="fn">log</span>(dog.<span class="fn">fetch</span>());   <span class="cm">// Dog-specific ✅</span>
+
+console.<span class="fn">log</span>(dog <span class="kw">instanceof</span> <span class="cl">Dog</span>);     <span class="cm">// true</span>
+console.<span class="fn">log</span>(dog <span class="kw">instanceof</span> <span class="cl">Animal</span>);  <span class="cm">// true</span></pre>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="info-card">
+        <h4 style="color:var(--inh)">Key Rules</h4>
+        <ul>
+          <li>Always call <span class="ic">super().__init__()</span> / <span class="ic">super()</span> in child constructor</li>
+          <li>Child class can <strong>add</strong> new methods</li>
+          <li>Child class can <strong>override</strong> parent methods</li>
+          <li>Child inherits everything the parent has</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4 style="color:var(--inh)">is-a relationship</h4>
+        <p>Use inheritance when the child truly <em>is a</em> type of the parent. A Dog <em>is an</em> Animal ✅. A Car has an Engine — don't inherit, <em>compose</em> instead.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 5. POLYMORPHISM ════ -->
+  <div class="section t-pol" id="polymorphism">
+    <div class="section-header">
+      <div class="section-icon">🎨</div>
+      <div>
+        <div class="section-num">05</div>
+        <div class="section-title">Polymorphism</div>
+        <div class="section-subtitle">Pillar 4 — Same interface, different behaviour</div>
+      </div>
+    </div>
+
+    <div class="concept-card" style="border-left: 3px solid var(--pol)">
+      <p>Polymorphism means <strong style="color:var(--pol)">one interface, many implementations</strong>. You call the same method on different objects and each responds in its own way. The caller doesn't need to know what type it's dealing with.</p>
+    </div>
+
+    <div class="mental-model mm-pol">
+      <div class="mm-icon">🎸</div>
+      <div><strong>Mental Model</strong> A "play" command sent to a guitar, a piano, and a violin — each plays differently, but you issued the same command to all three.</div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-tabs">
+        <button class="tab-btn py-tab active" onclick="switchTab(this,'py','pol')"><span class="lang-dot"></span>Python</button>
+        <button class="tab-btn ts-tab" onclick="switchTab(this,'ts','pol')"><span class="lang-dot"></span>TypeScript</button>
+      </div>
+      <div class="code-pane active" data-lang="py" data-group="pol">
+<pre><span class="kw">class</span> <span class="cl">Dog</span>(<span class="cl">Animal</span>):
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">"Woof!"</span>
+
+<span class="kw">class</span> <span class="cl">Cat</span>(<span class="cl">Animal</span>):
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">"Meow!"</span>
+
+<span class="kw">class</span> <span class="cl">Duck</span>(<span class="cl">Animal</span>):
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">"Quack!"</span>
+
+<span class="cm"># Polymorphism — same interface, different behaviour</span>
+animals: <span class="bi">list</span>[<span class="cl">Animal</span>] <span class="op">=</span> [<span class="cl">Dog</span>(), <span class="cl">Cat</span>(), <span class="cl">Duck</span>(), <span class="cl">Dog</span>()]
+
+<span class="kw">for</span> animal <span class="kw">in</span> animals:
+    <span class="fn">print</span>(animal.<span class="fn">speak</span>())  <span class="cm"># Woof! Meow! Quack! Woof!</span>
+
+<span class="cm"># ─────────────────────────────────────────────</span>
+<span class="cm"># Duck Typing (Python's special superpower)</span>
+<span class="cm"># No inheritance required — just needs the right method</span>
+<span class="cm"># ─────────────────────────────────────────────</span>
+
+<span class="kw">class</span> <span class="cl">Robot</span>:       <span class="cm"># Not related to Animal at all</span>
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">"Beep boop!"</span>
+
+<span class="kw">class</span> <span class="cl">Human</span>:
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">"Hello!"</span>
+
+<span class="kw">def</span> <span class="fn">make_noise</span>(thing):    <span class="cm"># No type annotation — duck typing</span>
+    <span class="fn">print</span>(thing.<span class="fn">speak</span>())  <span class="cm"># Works as long as .speak() exists</span>
+
+<span class="fn">make_noise</span>(<span class="cl">Dog</span>())    <span class="cm"># Woof!</span>
+<span class="fn">make_noise</span>(<span class="cl">Robot</span>())  <span class="cm"># Beep boop!</span>
+<span class="fn">make_noise</span>(<span class="cl">Human</span>())  <span class="cm"># Hello!</span>
+<span class="cm"># "If it walks like a duck and quacks like a duck — it's a duck"</span></pre>
+      </div>
+      <div class="code-pane" data-lang="ts" data-group="pol">
+<pre><span class="kw">class</span> <span class="cl">Dog</span>    <span class="kw">extends</span> <span class="cl">Animal</span> { <span class="fn">speak</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">"Woof!"</span>; } }
+<span class="kw">class</span> <span class="cl">Cat</span>    <span class="kw">extends</span> <span class="cl">Animal</span> { <span class="fn">speak</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">"Meow!"</span>; } }
+<span class="kw">class</span> <span class="cl">Duck</span>   <span class="kw">extends</span> <span class="cl">Animal</span> { <span class="fn">speak</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">"Quack!"</span>; } }
+
+<span class="cm">// Typed as Animal[], but holds Dog, Cat, Duck objects</span>
+<span class="kw">const</span> animals: <span class="cl">Animal</span>[] <span class="op">=</span> [<span class="kw">new</span> <span class="cl">Dog</span>(), <span class="kw">new</span> <span class="cl">Cat</span>(), <span class="kw">new</span> <span class="cl">Duck</span>()];
+animals.<span class="fn">forEach</span>(a <span class="op">=></span> console.<span class="fn">log</span>(a.<span class="fn">speak</span>()));  <span class="cm">// Woof! Meow! Quack!</span>
+
+<span class="cm">// ─────────────────────────────────────────────</span>
+<span class="cm">// Interface polymorphism — "Structural typing"</span>
+<span class="cm">// ─────────────────────────────────────────────</span>
+
+<span class="kw">interface</span> <span class="cl">Speakable</span> {
+    <span class="fn">speak</span>(): <span class="bi">string</span>;
+}
+
+<span class="kw">class</span> <span class="cl">Robot</span> <span class="kw">implements</span> <span class="cl">Speakable</span> {
+    <span class="fn">speak</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">"Beep boop!"</span>; }
+}
+
+<span class="kw">function</span> <span class="fn">makeNoise</span>(s: <span class="cl">Speakable</span>): <span class="bi">void</span> {
+    console.<span class="fn">log</span>(s.<span class="fn">speak</span>());  <span class="cm">// works for anything Speakable</span>
+}
+
+<span class="fn">makeNoise</span>(<span class="kw">new</span> <span class="cl">Dog</span>());    <span class="cm">// Woof!</span>
+<span class="fn">makeNoise</span>(<span class="kw">new</span> <span class="cl">Robot</span>());  <span class="cm">// Beep boop!</span>
+<span class="fn">makeNoise</span>({ <span class="fn">speak</span>: () <span class="op">=></span> <span class="st">"Custom!"</span> });  <span class="cm">// Works — satisfies interface</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 6. STATIC & CLASS METHODS ════ -->
+  <div class="section t-gen" id="extras">
+    <div class="section-header">
+      <div class="section-icon">⚡</div>
+      <div>
+        <div class="section-num">06</div>
+        <div class="section-title">Class Methods, Static Methods &amp; Class Variables</div>
+        <div class="section-subtitle">Methods and data that belong to the class, not an instance</div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-tabs">
+        <button class="tab-btn py-tab active" onclick="switchTab(this,'py','static')"><span class="lang-dot"></span>Python</button>
+        <button class="tab-btn ts-tab" onclick="switchTab(this,'ts','static')"><span class="lang-dot"></span>TypeScript</button>
+      </div>
+      <div class="code-pane active" data-lang="py" data-group="static">
+<pre><span class="kw">class</span> <span class="cl">Employee</span>:
+    company <span class="op">=</span> <span class="st">"TechCorp"</span>     <span class="cm"># Class variable — SHARED by ALL instances</span>
+    employee_count <span class="op">=</span> <span class="nu">0</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name: <span class="bi">str</span>, salary: <span class="bi">float</span>):
+        <span class="slf">self</span>.name   <span class="op">=</span> name    <span class="cm"># Instance variable — UNIQUE to each object</span>
+        <span class="slf">self</span>.salary <span class="op">=</span> salary
+        <span class="cl">Employee</span>.employee_count <span class="op">+=</span> <span class="nu">1</span>
+
+    <span class="kw">def</span> <span class="fn">get_info</span>(<span class="slf">self</span>):          <span class="cm"># Instance method — needs self</span>
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} at {</span><span class="cl">Employee</span>.company<span class="st">}"</span>
+
+    <span class="deco">@classmethod</span>
+    <span class="kw">def</span> <span class="fn">get_count</span>(<span class="slf">cls</span>):          <span class="cm"># Class method — gets cls (the class) not instance</span>
+        <span class="kw">return</span> <span class="st">f"Total employees: {</span>cls.employee_count<span class="st">}"</span>
+
+    <span class="deco">@staticmethod</span>
+    <span class="kw">def</span> <span class="fn">is_valid_salary</span>(salary): <span class="cm"># Static method — no self, no cls</span>
+        <span class="kw">return</span> salary <span class="op">></span> <span class="nu">0</span>       <span class="cm"># just a utility function inside the class</span>
+
+e1 <span class="op">=</span> <span class="cl">Employee</span>(<span class="st">"Alice"</span>, <span class="nu">80000</span>)
+e2 <span class="op">=</span> <span class="cl">Employee</span>(<span class="st">"Bob"</span>,   <span class="nu">90000</span>)
+
+<span class="fn">print</span>(e1.<span class="fn">get_info</span>())                    <span class="cm"># Alice at TechCorp</span>
+<span class="fn">print</span>(<span class="cl">Employee</span>.<span class="fn">get_count</span>())             <span class="cm"># Total employees: 2</span>
+<span class="fn">print</span>(<span class="cl">Employee</span>.<span class="fn">is_valid_salary</span>(<span class="op">-</span><span class="nu">100</span>))   <span class="cm"># False</span>
+
+<span class="cl">Employee</span>.company <span class="op">=</span> <span class="st">"NewCorp"</span>           <span class="cm"># changes for ALL instances</span>
+<span class="fn">print</span>(e1.<span class="fn">get_info</span>())                    <span class="cm"># Alice at NewCorp</span>
+<span class="fn">print</span>(e2.<span class="fn">get_info</span>())                    <span class="cm"># Bob at NewCorp</span></pre>
+      </div>
+      <div class="code-pane" data-lang="ts" data-group="static">
+<pre><span class="kw">class</span> <span class="cl">Employee</span> {
+    <span class="kw">static</span> company: <span class="bi">string</span> <span class="op">=</span> <span class="st">"TechCorp"</span>;  <span class="cm">// Class variable</span>
+    <span class="kw">static</span> employeeCount: <span class="bi">number</span> <span class="op">=</span> <span class="nu">0</span>;
+
+    name:   <span class="bi">string</span>;
+    salary: <span class="bi">number</span>;
+
+    <span class="fn">constructor</span>(name: <span class="bi">string</span>, salary: <span class="bi">number</span>) {
+        <span class="slf">this</span>.name   <span class="op">=</span> name;
+        <span class="slf">this</span>.salary <span class="op">=</span> salary;
+        <span class="cl">Employee</span>.employeeCount<span class="op">++</span>;
+    }
+
+    <span class="fn">getInfo</span>(): <span class="bi">string</span> {                      <span class="cm">// Instance method</span>
+        <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} at ${</span><span class="cl">Employee</span>.company<span class="st">}`</span>;
+    }
+
+    <span class="kw">static</span> <span class="fn">getCount</span>(): <span class="bi">string</span> {             <span class="cm">// Static method</span>
+        <span class="kw">return</span> <span class="st">`Total employees: ${</span><span class="cl">Employee</span>.employeeCount<span class="st">}`</span>;
+    }
+
+    <span class="kw">static</span> <span class="fn">isValidSalary</span>(salary: <span class="bi">number</span>): <span class="bi">boolean</span> {
+        <span class="kw">return</span> salary <span class="op">></span> <span class="nu">0</span>;
+    }
+}
+
+<span class="kw">const</span> e1 <span class="op">=</span> <span class="kw">new</span> <span class="cl">Employee</span>(<span class="st">"Alice"</span>, <span class="nu">80000</span>);
+console.<span class="fn">log</span>(<span class="cl">Employee</span>.<span class="fn">getCount</span>());           <span class="cm">// Total employees: 1</span>
+console.<span class="fn">log</span>(<span class="cl">Employee</span>.<span class="fn">isValidSalary</span>(<span class="op">-</span><span class="nu">100</span>)); <span class="cm">// false</span></pre>
+      </div>
+    </div>
+
+    <table class="ref-table">
+      <thead><tr><th>Type</th><th>Python</th><th>TypeScript</th><th>Has access to</th></tr></thead>
+      <tbody>
+        <tr><td>Instance method</td><td><code>def method(self)</code></td><td><code>method()</code></td><td>Instance (self/this) + class</td></tr>
+        <tr><td>Class method</td><td><code>@classmethod def method(cls)</code></td><td><code>static method()</code> (same)</td><td>Class only — not instance</td></tr>
+        <tr><td>Static method</td><td><code>@staticmethod def method()</code></td><td><code>static method()</code></td><td>Neither — pure utility</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 7. GETTERS & SETTERS ════ -->
+  <div class="section t-gen" id="getset">
+    <div class="section-header">
+      <div class="section-icon">🔧</div>
+      <div>
+        <div class="section-num">07</div>
+        <div class="section-title">Getters &amp; Setters</div>
+        <div class="section-subtitle">Controlled access to private data with validation</div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-tabs">
+        <button class="tab-btn py-tab active" onclick="switchTab(this,'py','gs')"><span class="lang-dot"></span>Python</button>
+        <button class="tab-btn ts-tab" onclick="switchTab(this,'ts','gs')"><span class="lang-dot"></span>TypeScript</button>
+      </div>
+      <div class="code-pane active" data-lang="py" data-group="gs">
+<pre><span class="kw">class</span> <span class="cl">Person</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name: <span class="bi">str</span>, age: <span class="bi">int</span>):
+        <span class="slf">self</span>._name <span class="op">=</span> name
+        <span class="slf">self</span>._age  <span class="op">=</span> age
+
+    <span class="deco">@property</span>
+    <span class="kw">def</span> <span class="fn">age</span>(<span class="slf">self</span>):              <span class="cm"># Getter — access like attribute: p.age</span>
+        <span class="kw">return</span> <span class="slf">self</span>._age
+
+    <span class="deco">@age.setter</span>
+    <span class="kw">def</span> <span class="fn">age</span>(<span class="slf">self</span>, value: <span class="bi">int</span>):  <span class="cm"># Setter — runs on: p.age = x</span>
+        <span class="kw">if</span> value <span class="op"><</span> <span class="nu">0</span>:
+            <span class="kw">raise</span> <span class="cl">ValueError</span>(<span class="st">"Age can't be negative"</span>)
+        <span class="slf">self</span>._age <span class="op">=</span> value
+
+    <span class="deco">@property</span>
+    <span class="kw">def</span> <span class="fn">name</span>(<span class="slf">self</span>):             <span class="cm"># Read-only — no setter defined</span>
+        <span class="kw">return</span> <span class="slf">self</span>._name
+
+p <span class="op">=</span> <span class="cl">Person</span>(<span class="st">"Alice"</span>, <span class="nu">30</span>)
+<span class="fn">print</span>(p.age)        <span class="cm"># 30 — calls getter transparently</span>
+p.age <span class="op">=</span> <span class="nu">31</span>          <span class="cm"># calls setter — valid ✅</span>
+<span class="cm"># p.age = -5        # ValueError ❌</span>
+<span class="cm"># p.name = "Bob"    # AttributeError — no setter ❌</span></pre>
+      </div>
+      <div class="code-pane" data-lang="ts" data-group="gs">
+<pre><span class="kw">class</span> <span class="cl">Person</span> {
+    <span class="kw">private</span> _age: <span class="bi">number</span>;
+    <span class="kw">private</span> _name: <span class="bi">string</span>;
+
+    <span class="fn">constructor</span>(name: <span class="bi">string</span>, age: <span class="bi">number</span>) {
+        <span class="slf">this</span>._name <span class="op">=</span> name;
+        <span class="slf">this</span>._age  <span class="op">=</span> age;
+    }
+
+    <span class="kw">get</span> <span class="fn">age</span>(): <span class="bi">number</span> { <span class="kw">return</span> <span class="slf">this</span>._age; }  <span class="cm">// Getter</span>
+
+    <span class="kw">set</span> <span class="fn">age</span>(value: <span class="bi">number</span>) {                  <span class="cm">// Setter with validation</span>
+        <span class="kw">if</span> (value <span class="op"><</span> <span class="nu">0</span>) <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="st">"Age can't be negative"</span>);
+        <span class="slf">this</span>._age <span class="op">=</span> value;
+    }
+
+    <span class="kw">get</span> <span class="fn">name</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="slf">this</span>._name; }  <span class="cm">// Read-only (no setter)</span>
+}
+
+<span class="kw">const</span> p <span class="op">=</span> <span class="kw">new</span> <span class="cl">Person</span>(<span class="st">"Alice"</span>, <span class="nu">30</span>);
+p.age <span class="op">=</span> <span class="nu">31</span>;           <span class="cm">// calls setter ✅</span>
+<span class="cm">// p.age = -5;        // throws Error ❌</span>
+<span class="cm">// p.name = "Bob";    // TypeScript compile error ❌</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 8. MIXINS ════ -->
+  <div class="section t-gen" id="mixins">
+    <div class="section-header">
+      <div class="section-icon">🧩</div>
+      <div>
+        <div class="section-num">08</div>
+        <div class="section-title">Mixins &amp; Multiple Inheritance</div>
+        <div class="section-subtitle">Combining capabilities from multiple sources</div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-tabs">
+        <button class="tab-btn py-tab active" onclick="switchTab(this,'py','mix')"><span class="lang-dot"></span>Python</button>
+        <button class="tab-btn ts-tab" onclick="switchTab(this,'ts','mix')"><span class="lang-dot"></span>TypeScript</button>
+      </div>
+      <div class="code-pane active" data-lang="py" data-group="mix">
+<pre><span class="cm"># Python supports true multiple inheritance</span>
+<span class="kw">class</span> <span class="cl">Flyable</span>:
+    <span class="kw">def</span> <span class="fn">fly</span>(<span class="slf">self</span>):
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} is flying!"</span>
+
+<span class="kw">class</span> <span class="cl">Swimmable</span>:
+    <span class="kw">def</span> <span class="fn">swim</span>(<span class="slf">self</span>):
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} is swimming!"</span>
+
+<span class="kw">class</span> <span class="cl">Duck</span>(<span class="cl">Animal</span>, <span class="cl">Flyable</span>, <span class="cl">Swimmable</span>):  <span class="cm"># Inherits from all three</span>
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="st">"Quack!"</span>
+
+duck <span class="op">=</span> <span class="cl">Duck</span>(<span class="st">"Donald"</span>, <span class="nu">2</span>)
+<span class="fn">print</span>(duck.<span class="fn">speak</span>())  <span class="cm"># Quack!</span>
+<span class="fn">print</span>(duck.<span class="fn">fly</span>())    <span class="cm"># Donald is flying!</span>
+<span class="fn">print</span>(duck.<span class="fn">swim</span>())   <span class="cm"># Donald is swimming!</span>
+
+<span class="cm"># MRO — Method Resolution Order</span>
+<span class="cm"># Python searches classes left→right, depth first</span>
+<span class="fn">print</span>(<span class="cl">Duck</span>.<span class="fn">__mro__</span>)  <span class="cm"># [Duck, Animal, Flyable, Swimmable, object]</span></pre>
+      </div>
+      <div class="code-pane" data-lang="ts" data-group="mix">
+<pre><span class="cm">// TypeScript uses interfaces for multiple "inheritance"</span>
+<span class="cm">// A class can only extend ONE class, but implement MANY interfaces</span>
+
+<span class="kw">interface</span> <span class="cl">Flyable</span>   { <span class="fn">fly</span>():  <span class="bi">string</span>; }
+<span class="kw">interface</span> <span class="cl">Swimmable</span> { <span class="fn">swim</span>(): <span class="bi">string</span>; }
+
+<span class="kw">class</span> <span class="cl">Duck</span> <span class="kw">extends</span> <span class="cl">Animal</span> <span class="kw">implements</span> <span class="cl">Flyable</span>, <span class="cl">Swimmable</span> {
+    <span class="fn">fly</span>():   <span class="bi">string</span> { <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} is flying!`</span>; }
+    <span class="fn">swim</span>():  <span class="bi">string</span> { <span class="kw">return</span> <span class="st">`${</span><span class="slf">this</span>.name<span class="st">} is swimming!`</span>; }
+    <span class="fn">speak</span>(): <span class="bi">string</span> { <span class="kw">return</span> <span class="st">"Quack!"</span>; }
+}
+
+<span class="kw">const</span> duck <span class="op">=</span> <span class="kw">new</span> <span class="cl">Duck</span>(<span class="st">"Donald"</span>, <span class="nu">2</span>);
+console.<span class="fn">log</span>(duck.<span class="fn">fly</span>());    <span class="cm">// Donald is flying!</span>
+console.<span class="fn">log</span>(duck.<span class="fn">swim</span>());   <span class="cm">// Donald is swimming!</span>
+
+<span class="cm">// TypeScript also supports Mixin functions for more complex cases</span>
+<span class="kw">type</span> <span class="cl">Constructor</span><T> <span class="op">=</span> <span class="kw">new</span> (...args: <span class="bi">any</span>[]) <span class="op">=></span> T;
+
+<span class="kw">function</span> <span class="fn">FlyableMixin</span>&lt;T <span class="kw">extends</span> <span class="cl">Constructor</span>&lt;{}&gt;&gt;(Base: T) {
+    <span class="kw">return class extends</span> Base {
+        <span class="fn">fly</span>() { <span class="kw">return</span> <span class="st">"Flying!"</span>; }
+    };
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 9. REAL-WORLD EXAMPLE ════ -->
+  <div class="section t-gen" id="realworld">
+    <div class="section-header">
+      <div class="section-icon">🛒</div>
+      <div>
+        <div class="section-num">09</div>
+        <div class="section-title">Real-World Example</div>
+        <div class="section-subtitle">An e-commerce system using every OOP concept together</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <p>Every OOP concept appears naturally in real systems. Below is a mini e-commerce system with products and a shopping cart. Notice how all four pillars work together seamlessly.</p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label py">🐍 Python — Full Example</div>
+<pre><span class="kw">from</span> abc <span class="kw">import</span> <span class="cl">ABC</span>, abstractmethod
+<span class="kw">from</span> typing <span class="kw">import</span> <span class="cl">List</span>
+
+<span class="cm"># ── ABSTRACTION ─────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cl">Product</span>(<span class="cl">ABC</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name: <span class="bi">str</span>, price: <span class="bi">float</span>):
+        <span class="slf">self</span>._name  <span class="op">=</span> name
+        <span class="slf">self</span>.__price <span class="op">=</span> price   <span class="cm"># ENCAPSULATION — private</span>
+
+    <span class="deco">@property</span>
+    <span class="kw">def</span> <span class="fn">name</span>(<span class="slf">self</span>):  <span class="kw">return</span> <span class="slf">self</span>._name    <span class="cm"># getter</span>
+
+    <span class="deco">@property</span>
+    <span class="kw">def</span> <span class="fn">price</span>(<span class="slf">self</span>): <span class="kw">return</span> <span class="slf">self</span>.__price
+
+    <span class="deco">@price.setter</span>
+    <span class="kw">def</span> <span class="fn">price</span>(<span class="slf">self</span>, value):               <span class="cm"># setter with validation</span>
+        <span class="kw">if</span> value <span class="op"><</span> <span class="nu">0</span>: <span class="kw">raise</span> <span class="cl">ValueError</span>(<span class="st">"Price can't be negative"</span>)
+        <span class="slf">self</span>.__price <span class="op">=</span> value
+
+    <span class="deco">@abstractmethod</span>
+    <span class="kw">def</span> <span class="fn">get_description</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">str</span>:    <span class="cm"># forces subclasses to implement</span>
+        <span class="kw">pass</span>
+
+    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="slf">self</span>):                    <span class="cm"># magic method for str representation</span>
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} (₹{</span><span class="slf">self</span>.price<span class="st">})"</span>
+
+<span class="cm"># ── INHERITANCE ─────────────────────────────────────</span>
+<span class="kw">class</span> <span class="cl">PhysicalProduct</span>(<span class="cl">Product</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name, price, weight_kg: <span class="bi">float</span>):
+        <span class="kw">super</span>().<span class="fn">__init__</span>(name, price)
+        <span class="slf">self</span>.weight_kg <span class="op">=</span> weight_kg
+
+    <span class="kw">def</span> <span class="fn">get_description</span>(<span class="slf">self</span>):            <span class="cm"># POLYMORPHISM — each type has own impl</span>
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} | Physical | {</span><span class="slf">self</span>.weight_kg<span class="st">}kg | ₹{</span><span class="slf">self</span>.price<span class="st">}"</span>
+
+<span class="kw">class</span> <span class="cl">DigitalProduct</span>(<span class="cl">Product</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>, name, price, file_size_mb: <span class="bi">float</span>):
+        <span class="kw">super</span>().<span class="fn">__init__</span>(name, price)
+        <span class="slf">self</span>.file_size_mb <span class="op">=</span> file_size_mb
+
+    <span class="kw">def</span> <span class="fn">get_description</span>(<span class="slf">self</span>):
+        <span class="kw">return</span> <span class="st">f"{</span><span class="slf">self</span>.name<span class="st">} | Digital | {</span><span class="slf">self</span>.file_size_mb<span class="st">}MB | ₹{</span><span class="slf">self</span>.price<span class="st">}"</span>
+
+<span class="cm"># ── ENCAPSULATION + POLYMORPHISM ────────────────────</span>
+<span class="kw">class</span> <span class="cl">ShoppingCart</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="slf">self</span>):
+        <span class="slf">self</span>.__items: <span class="cl">List</span>[<span class="cl">Product</span>] <span class="op">=</span> []   <span class="cm"># private — outside can't modify directly</span>
+
+    <span class="kw">def</span> <span class="fn">add</span>(<span class="slf">self</span>, product: <span class="cl">Product</span>):
+        <span class="slf">self</span>.__items.<span class="fn">append</span>(product)
+
+    <span class="kw">def</span> <span class="fn">total</span>(<span class="slf">self</span>) <span class="op">-></span> <span class="bi">float</span>:
+        <span class="kw">return</span> <span class="fn">sum</span>(item.price <span class="kw">for</span> item <span class="kw">in</span> <span class="slf">self</span>.__items)
+
+    <span class="kw">def</span> <span class="fn">show</span>(<span class="slf">self</span>):
+        <span class="kw">for</span> item <span class="kw">in</span> <span class="slf">self</span>.__items:
+            <span class="fn">print</span>(item.<span class="fn">get_description</span>())  <span class="cm"># POLYMORPHISM — correct version called</span>
+        <span class="fn">print</span>(<span class="st">f"Total: ₹{</span><span class="slf">self</span>.<span class="fn">total</span>()<span class="st">}"</span>)
+
+cart <span class="op">=</span> <span class="cl">ShoppingCart</span>()
+cart.<span class="fn">add</span>(<span class="cl">PhysicalProduct</span>(<span class="st">"Keyboard"</span>, <span class="nu">2500</span>, <span class="nu">0.8</span>))
+cart.<span class="fn">add</span>(<span class="cl">DigitalProduct</span>(<span class="st">"VS Code Theme"</span>, <span class="nu">199</span>, <span class="nu">2.5</span>))
+cart.<span class="fn">add</span>(<span class="cl">PhysicalProduct</span>(<span class="st">"Mouse"</span>, <span class="nu">1200</span>, <span class="nu">0.3</span>))
+cart.<span class="fn">show</span>()
+<span class="cm"># Keyboard | Physical | 0.8kg | ₹2500</span>
+<span class="cm"># VS Code Theme | Digital | 2.5MB | ₹199</span>
+<span class="cm"># Mouse | Physical | 0.3kg | ₹1200</span>
+<span class="cm"># Total: ₹3899</span></pre>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ 10. CHEATSHEET ════ -->
+  <div class="section t-gen" id="cheatsheet">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <div>
+        <div class="section-num">10</div>
+        <div class="section-title">Pattern Recognition Cheatsheet</div>
+        <div class="section-subtitle">See any of these in code — know immediately what it means</div>
+      </div>
+    </div>
+
+    <div class="cheat-grid">
+      <div class="cheat-card inh">
+        <div class="cc-pattern">class Foo(Bar) / extends</div>
+        <h4>Inheritance</h4>
+        <p>Foo gets all of Bar's methods and attributes automatically.</p>
+      </div>
+      <div class="cheat-card inh">
+        <div class="cc-pattern">super().__init__() / super()</div>
+        <h4>Calling Parent Constructor</h4>
+        <p>Child class initialising parent's part first before adding its own.</p>
+      </div>
+      <div class="cheat-card enc">
+        <div class="cc-pattern">self.__x / private x</div>
+        <h4>Private Attribute</h4>
+        <p>Hidden from outside. Must go through a method or getter to access it.</p>
+      </div>
+      <div class="cheat-card enc">
+        <div class="cc-pattern">@property / get x()</div>
+        <h4>Getter</h4>
+        <p>Safe read-only access to a private field. Use like a regular attribute.</p>
+      </div>
+      <div class="cheat-card enc">
+        <div class="cc-pattern">@x.setter / set x(v)</div>
+        <h4>Setter</h4>
+        <p>Controlled write access — usually has validation logic inside.</p>
+      </div>
+      <div class="cheat-card abs">
+        <div class="cc-pattern">@abstractmethod / abstract</div>
+        <h4>Abstract Method</h4>
+        <p>Must be implemented by subclasses. The parent doesn't do it itself.</p>
+      </div>
+      <div class="cheat-card abs">
+        <div class="cc-pattern">ABC / abstract class</div>
+        <h4>Abstract Base Class</h4>
+        <p>Can't be instantiated directly — it's a contract/blueprint only.</p>
+      </div>
+      <div class="cheat-card abs">
+        <div class="cc-pattern">interface Foo { }</div>
+        <h4>Interface (TS)</h4>
+        <p>Pure contract. Zero implementation. A class must implement all its methods.</p>
+      </div>
+      <div class="cheat-card pol">
+        <div class="cc-pattern">Animal[] → [Dog, Cat]</div>
+        <h4>Polymorphism in Action</h4>
+        <p>A list typed as parent but filled with child objects. Same method, different results.</p>
+      </div>
+      <div class="cheat-card pol">
+        <div class="cc-pattern">def speak / speak() override</div>
+        <h4>Method Override</h4>
+        <p>Same method name in parent + child. Child's version runs at runtime.</p>
+      </div>
+      <div class="cheat-card gen">
+        <div class="cc-pattern">isinstance(x, Class)</div>
+        <h4>Type Check</h4>
+        <p>Check if an object is an instance of a class (includes parent classes too).</p>
+      </div>
+      <div class="cheat-card gen">
+        <div class="cc-pattern">@classmethod / @staticmethod</div>
+        <h4>Class-level Methods</h4>
+        <p>classmethod gets the class. staticmethod is a plain utility — no self/cls.</p>
+      </div>
+      <div class="cheat-card gen">
+        <div class="cc-pattern">__repr__ / __str__ / __eq__</div>
+        <h4>Magic Methods (Python)</h4>
+        <p>Dunder methods that define how objects behave with print(), ==, +, etc.</p>
+      </div>
+      <div class="cheat-card inh">
+        <div class="cc-pattern">implements A, B, C</div>
+        <h4>Multiple Interfaces (TS)</h4>
+        <p>Class promises to fulfil multiple contracts simultaneously.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ════ PILLAR SUMMARY ════ -->
+  <div style="margin-top: 48px">
+    <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; margin-bottom:8px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em">The Four Pillars — One-Line Summary</div>
+    <div class="pillar-summary">
+      <div class="ps-card enc">
+        <h3>🔐 Encapsulation</h3>
+        <div class="ps-tagline">"My data, my rules."</div>
+        <div class="ps-desc">Bundle data with its methods. Hide internals, expose a clean interface. Internal logic can change without breaking outside code.</div>
+      </div>
+      <div class="ps-card abs">
+        <h3>🎭 Abstraction</h3>
+        <div class="ps-tagline">"What it does, not how."</div>
+        <div class="ps-desc">Define contracts. Let subclasses fill in the details. The caller only needs to know the interface, not the implementation.</div>
+      </div>
+      <div class="ps-card inh">
+        <h3>🧬 Inheritance</h3>
+        <div class="ps-tagline">"Built on top of."</div>
+        <div class="ps-desc">Reuse and extend existing classes. Child gets parent's everything, adds its own flavour on top. Avoid repeating yourself.</div>
+      </div>
+      <div class="ps-card pol">
+        <h3>🎨 Polymorphism</h3>
+        <div class="ps-tagline">"Same call, different behaviour."</div>
+        <div class="ps-desc">One interface, many implementations. The caller doesn't care what type it has — it just calls the method and trusts the object.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:60px; text-align:center; color:var(--text-muted); font-size:.85rem; font-family:'JetBrains Mono', monospace; padding-bottom: 20px;">
+    OOP Mastery Reference · Python &amp; TypeScript · Made with Claude
+  </div>
+
+</div>
+
+<script>
+  function switchTab(btn, lang, group) {
+    const block = btn.closest('.code-block');
+    block.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    block.querySelectorAll('.code-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    block.querySelector(`.code-pane[data-lang="${lang}"][data-group="${group}"]`).classList.add('active');
+  }
+</script>
+</body>
+</html>
